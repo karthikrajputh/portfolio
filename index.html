@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karthik Nunavath – EEE Engineer & IoT Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A3048;
+    --blue: #1A56DB;
+    --blue-light: #3B82F6;
+    --cyan: #06B6D4;
+    --mint: #10B981;
+    --gold: #F59E0B;
+    --white: #F8FAFC;
+    --muted: #94A3B8;
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,86,219,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,86,219,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb1 { width: 600px; height: 600px; background: var(--blue); top: -200px; right: -200px; }
+  .orb2 { width: 400px; height: 400px; background: var(--cyan); bottom: 100px; left: -100px; }
+  .orb3 { width: 300px; height: 300px; background: var(--mint); top: 60%; right: 10%; }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(13,27,42,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-brand span { color: var(--blue-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  section { position: relative; z-index: 1; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 0 4rem;
+  }
+  .hero-inner { display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(26,86,219,0.15);
+    border: 1px solid rgba(26,86,219,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    color: var(--blue-light);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--mint);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  h1.hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  h1.hero-name em { font-style: italic; color: var(--blue-light); }
+  .hero-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--cyan);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--blue-light); transform: translateY(-1px); }
+
+  .avatar-box {
+    width: 260px;
+    height: 320px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(26,86,219,0.2), rgba(6,182,212,0.15));
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .avatar-box::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(26,86,219,0.15);
+  }
+  .avatar-initials {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: white;
+    position: relative;
+    z-index: 1;
+  }
+  .avatar-info { text-align: center; position: relative; z-index: 1; }
+  .avatar-info p { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .location-tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 100px;
+    position: relative; z-index: 1;
+  }
+  .location-tag svg { width: 12px; height: 12px; stroke: var(--cyan); fill: none; stroke-width: 2; }
+
+  .stats-strip {
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 0 0 5rem;
+  }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; }
+  .stat {
+    padding: 1.5rem 2rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--white);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-num span { color: var(--blue-light); }
+  .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--blue-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before { content: '//'; color: var(--muted); }
+  h2.section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+  }
+  h2.section-title em { font-style: italic; color: var(--blue-light); }
+
+  #projects { padding: 5rem 0; }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card.blue::before { background: var(--blue-light); }
+  .project-card.cyan::before { background: var(--cyan); }
+  .project-card.mint::before { background: var(--mint); }
+  .project-card:hover { border-color: rgba(26,86,219,0.35); transform: translateY(-4px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+  .project-icon.blue { background: rgba(26,86,219,0.15); }
+  .project-icon.cyan { background: rgba(6,182,212,0.15); }
+  .project-icon.mint { background: rgba(16,185,129,0.15); }
+  .project-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .project-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.25rem; }
+  .project-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+  .tag.blue { background: rgba(26,86,219,0.15); color: #93C5FD; border: 1px solid rgba(26,86,219,0.25); }
+  .tag.cyan { background: rgba(6,182,212,0.15); color: #67E8F9; border: 1px solid rgba(6,182,212,0.25); }
+  .tag.mint { background: rgba(16,185,129,0.15); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.25); }
+
+  #skills { padding: 5rem 0; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .skills-category {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+  .skills-category h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .skills-category h3::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .skills-category.cat1 h3::before { background: var(--blue-light); }
+  .skills-category.cat2 h3::before { background: var(--cyan); }
+  .skills-category.cat3 h3::before { background: var(--mint); }
+  .skills-category.cat4 h3::before { background: var(--gold); }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill {
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    border-radius: 8px;
+    color: var(--white);
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    font-weight: 400;
+  }
+
+  #experience { padding: 5rem 0; }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--blue), var(--cyan), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.375rem;
+    top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 0 3px rgba(26,86,219,0.2);
+  }
+  .timeline-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .timeline-role { font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .timeline-org { font-size: 0.85rem; color: var(--blue-light); }
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 3px;
+  }
+  .timeline-body { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+  .timeline-body ul { list-style: none; padding: 0; }
+  .timeline-body li { padding: 4px 0 4px 1.25rem; position: relative; }
+  .timeline-body li::before { content: '▸'; position: absolute; left: 0; color: var(--blue-light); font-size: 0.7rem; top: 6px; }
+
+  #education { padding: 5rem 0; }
+  .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .edu-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: rgba(26,86,219,0.3); }
+  .edu-degree {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--blue-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .edu-card h3 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; line-height: 1.35; }
+  .edu-card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .edu-score {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(16,185,129,0.1);
+    color: #6EE7B7;
+    border: 1px solid rgba(16,185,129,0.2);
+  }
+  .edu-score.gold {
+    background: rgba(245,158,11,0.1);
+    color: #FCD34D;
+    border-color: rgba(245,158,11,0.2);
+  }
+
+  #contact { padding: 5rem 0 6rem; }
+  .contact-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+  }
+  .contact-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .contact-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.75rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-item { display: flex; align-items: center; gap: 12px; font-size: 0.88rem; }
+  .contact-item-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(26,86,219,0.12);
+    border: 1px solid rgba(26,86,219,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .contact-item-text { color: var(--muted); }
+  .contact-item-val { color: var(--white); font-weight: 500; margin-top: 1px; font-size: 0.85rem; }
+
+  .cert-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .cert-icon { font-size: 1.5rem; }
+  .cert-title { font-weight: 600; color: var(--white); font-size: 0.9rem; }
+  .cert-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<nav>
+  <a href="#hero" class="nav-brand">KN<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="fade-up">
+        <div class="hero-badge">Available for Opportunities</div>
+        <h1 class="hero-name">Karthik<br><em>Nunavath</em></h1>
+        <div class="hero-title">// EEE_ENGINEER · IOT_DEVELOPER · AUTOMATION_SPECIALIST</div>
+        <p class="hero-desc">Electrical & Electronics Engineer with hands-on experience in IoT systems, Arduino robotics, and high-voltage substation operations. Passionate about building smart solutions that bridge hardware and software.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Get in Touch</a>
+          <a href="#projects" class="btn-outline">View Projects</a>
+        </div>
+      </div>
+      <div class="avatar-box fade-up delay-2">
+        <div class="avatar-initials">KN</div>
+        <div class="avatar-info">
+          <strong style="font-size:1rem;">Karthik Nunavath</strong>
+          <p>EEE Graduate · Batch 2027</p>
+        </div>
+        <div class="location-tag">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11.8A8 8 0 0112 3a8 8 0 018 6.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+          Hyderabad, Telangana
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat">
+        <span class="stat-num">3<span>+</span></span>
+        <span class="stat-label">IoT & Embedded Projects</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">220<span>kV</span></span>
+        <span class="stat-label">Substation Training</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">100<span>%</span></span>
+        <span class="stat-label">Class X Score</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3<span>+</span></span>
+        <span class="stat-label">Languages Spoken</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Technical Work</div>
+    <h2 class="section-title">Featured <em>Projects</em></h2>
+    <div class="projects-grid">
+      <div class="project-card blue">
+        <div class="project-icon blue">🤖</div>
+        <div class="project-date">Jan 2026 – Apr 2026</div>
+        <h3>Arduino Voice Controlled Robot</h3>
+        <p>Built a voice-responsive robotic system using Arduino that interprets speech commands in real time to execute directional movement — fully hands-free operation via HMI.</p>
+        <div class="tags">
+          <span class="tag blue">Arduino</span>
+          <span class="tag blue">Voice Recognition</span>
+          <span class="tag blue">HMI</span>
+          <span class="tag blue">Robotics</span>
+        </div>
+      </div>
+      <div class="project-card cyan">
+        <div class="project-icon cyan">🔊</div>
+        <div class="project-date">Jan 2025 – Jun 2025</div>
+        <h3>Sound-Activated Clap Switch</h3>
+        <p>Designed a clap-controlled switching circuit using microphone sensors and signal processing logic to toggle home appliances — eliminating manual switches entirely.</p>
+        <div class="tags">
+          <span class="tag cyan">Signal Processing</span>
+          <span class="tag cyan">Microphone Sensor</span>
+          <span class="tag cyan">Electronics</span>
+        </div>
+      </div>
+      <div class="project-card mint">
+        <div class="project-icon mint">🌱</div>
+        <div class="project-date">Jun 2023 – Dec 2023</div>
+        <h3>IoT Smart Plant Monitor</h3>
+        <p>Full-stack IoT system tracking soil moisture, temperature, humidity & light intensity. Automated irrigation based on sensor thresholds with a live web/mobile dashboard.</p>
+        <div class="tags">
+          <span class="tag mint">IoT</span>
+          <span class="tag mint">Automation</span>
+          <span class="tag mint">Web Dashboard</span>
+          <span class="tag mint">Sensors</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-title">Technical <em>Skills</em></h2>
+    <div class="skills-grid">
+      <div class="skills-category cat1">
+        <h3>Electrical &amp; Electronics</h3>
+        <div class="skill-pills">
+          <span class="skill-pill">Instrumentation</span>
+          <span class="skill-pill">Switchgear</span>
+          <span class="skill-pill">Electrical Maintenance</span>
+          <span class="skill-pill">Control Panels</span>
+          <span class="skill-pill">Protection Relays</span>
+          <span class="skill-pill">Circuit Design</span>
+          <span class="skill-pill">Power Systems</span>
+        </div>
+      </div>
+      <div class="skills-category cat2">
+        <h3>Embedded Systems &amp; IoT</h3>
+        <div class="skill-pills">
+          <span class="skill-pill">Arduino</span>
+          <span class="skill-pill">Sensor Integration</span>
+          <span class="skill-pill">IoT Systems</span>
+          <span class="skill-pill">Automation</span>
+          <span class="skill-pill">Voice Control</span>
+          <span class="skill-pill">Signal Processing</span>
+        </div>
+      </div>
+      <div class="skills-category cat3">
+        <h3>Software &amp; Tools</h3>
+        <div class="skill-pills">
+          <span class="skill-pill">MS Excel</span>
+          <span class="skill-pill">MS Word</span>
+          <span class="skill-pill">PowerPoint</span>
+          <span class="skill-pill">Technical Documentation</span>
+          <span class="skill-pill">Data Analysis</span>
+        </div>
+      </div>
+      <div class="skills-category cat4">
+        <h3>Professional Skills</h3>
+        <div class="skill-pills">
+          <span class="skill-pill">Problem Solving</span>
+          <span class="skill-pill">Analytical Thinking</span>
+          <span class="skill-pill">Communication</span>
+          <span class="skill-pill">Team Collaboration</span>
+          <span class="skill-pill">Sales</span>
+          <span class="skill-pill">Adaptability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Career</div>
+    <h2 class="section-title">Experience &amp; <em>Training</em></h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role">Industrial Trainee – Electrical Substation</div>
+            <div class="timeline-org">220/33 kV Substation, Rajanna Sircilla, Telangana</div>
+          </div>
+          <div class="timeline-date">Dec 2024</div>
+        </div>
+        <div class="timeline-body">
+          <ul>
+            <li>Hands-on exposure to high-voltage power transmission and distribution at a 220/33 kV substation</li>
+            <li>Observed operation of switchgear, transformers, bus bars, circuit breakers, and protection relays</li>
+            <li>Practiced electrical safety protocols, LOTO procedures, and equipment inspection routines</li>
+            <li>Developed understanding of grid-level power flow management and fault protection systems</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role">Blockchain for Beginners – Online Course</div>
+            <div class="timeline-org">Edu Bridge</div>
+          </div>
+          <div class="timeline-date">Nov 2024 – Present</div>
+        </div>
+        <div class="timeline-body">
+          <ul>
+            <li>Studying distributed ledger fundamentals, consensus mechanisms, and smart contract concepts</li>
+            <li>Exploring applications of blockchain technology in industrial and supply chain contexts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <span class="cert-icon">🏅</span>
+      <div>
+        <div class="cert-title">Blockchain for Beginners – Edu Bridge</div>
+        <div class="cert-sub">Certification In Progress · November 2024 – Present</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education &amp; <em>Qualifications</em></h2>
+
+    <div style="margin-bottom:3rem;">
+      <div style="display:flex;align-items:center;gap:0;margin-bottom:0.75rem;position:relative;">
+        <div style="flex:0 0 auto;text-align:center;">
+          <div style="width:14px;height:14px;border-radius:50%;background:var(--gold);border:2px solid var(--navy);box-shadow:0 0 0 3px rgba(245,158,11,0.25);margin:0 auto 6px;"></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--gold);white-space:nowrap;">2021</div>
+        </div>
+        <div style="flex:3;position:relative;height:6px;background:linear-gradient(to right,rgba(6,182,212,0.6),rgba(6,182,212,0.9));border-radius:0 3px 3px 0;margin:0 0 20px;">
+          <div style="position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:0.7rem;color:var(--cyan);font-weight:600;white-space:nowrap;font-family:'JetBrains Mono',monospace;">Diploma</div>
+        </div>
+        <div style="flex:0 0 auto;text-align:center;">
+          <div style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue));border:2px solid var(--navy);box-shadow:0 0 0 3px rgba(26,86,219,0.3);margin:0 auto 6px;"></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--white);white-space:nowrap;">2024</div>
+        </div>
+        <div style="flex:3;position:relative;height:6px;background:linear-gradient(to right,rgba(26,86,219,0.8),rgba(59,130,246,1));border-radius:0 3px 3px 0;margin:0 0 20px;">
+          <div style="position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:0.7rem;color:var(--blue-light);font-weight:600;white-space:nowrap;font-family:'JetBrains Mono',monospace;">B.Tech (ongoing)</div>
+        </div>
+        <div style="flex:0 0 auto;text-align:center;">
+          <div style="width:14px;height:14px;border-radius:50%;background:rgba(59,130,246,0.3);border:2px solid var(--blue-light);box-shadow:0 0 0 3px rgba(59,130,246,0.15);margin:0 auto 6px;animation:pulse 2s infinite;"></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--blue-light);white-space:nowrap;">2027 (exp.)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-grid">
+      <div class="edu-card" style="border-color:rgba(59,130,246,0.3);position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--blue),var(--blue-light));"></div>
+        <div class="edu-degree" style="color:var(--blue-light);">B.Tech · EEE · 2024 – 2027</div>
+        <h3>Electrical &amp; Electronics Engineering</h3>
+        <p>Pallavi Engineering College, Kuntloor, Hyderabad</p>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="edu-score">CGPA: 7.00</span>
+          <span style="font-size:0.72rem;padding:4px 10px;border-radius:6px;background:rgba(59,130,246,0.1);color:#93C5FD;border:1px solid rgba(59,130,246,0.2);">🎓 Currently Pursuing</span>
+        </div>
+      </div>
+      <div class="edu-card" style="border-color:rgba(6,182,212,0.25);position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--cyan),rgba(6,182,212,0.5));"></div>
+        <div class="edu-degree" style="color:var(--cyan);">Diploma · Electrical · 2021 – 2024</div>
+        <h3>Electrical Engineering</h3>
+        <p>Jyothismathi Institute of Technology and Science, Karimnagar</p>
+        <span class="edu-score">Score: 7.74 · Completed 2024</span>
+      </div>
+      <div class="edu-card" style="border-color:rgba(245,158,11,0.2);position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--gold),rgba(245,158,11,0.4));"></div>
+        <div class="edu-degree" style="color:var(--gold);">SSC · Class X · 2021</div>
+        <h3>Secondary School Certificate</h3>
+        <p>TSWRS · Telangana State Board</p>
+        <span class="edu-score gold">⭐ 100% – Perfect Score</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Reach Out</div>
+    <h2 class="section-title" style="margin-bottom:0;">Let's <em>Connect</em></h2>
+    <p style="color:var(--muted);margin:0.75rem 0 2.5rem;font-size:0.95rem;">Open to entry-level engineering roles, internships, and training opportunities across Telangana &amp; AP.</p>
+    <div class="contact-card">
+      <div>
+        <h3>Get In Touch</h3>
+        <p>Whether it's an engineering role, collaboration, or just a conversation about IoT and automation — I'd love to hear from you.</p>
+        <a href="mailto:karthikrajputh02@gmail.com" class="btn-primary" style="display:inline-block;">Send Email</a>
+      </div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-text">Phone</div>
+            <div class="contact-item-val">+91-8309155256</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <div class="contact-item-text">Email</div>
+            <div class="contact-item-val">karthikrajputh02@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-text">Location</div>
+            <div class="contact-item-val">Hyderabad, Telangana</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🗣️</div>
+          <div>
+            <div class="contact-item-text">Languages</div>
+            <div class="contact-item-val">English · Telugu · Hindi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built for Karthik Nunavath · EEE Engineer · Hyderabad · 2025</p>
+</footer>
+
+</body>
+</html>
